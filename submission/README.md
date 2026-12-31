@@ -1,11 +1,19 @@
 # API Security Risk Analysis
 
-**Future Interns Cyber Security Task 3 (2026)**  
-Anshu Peter · Evidence reviewed 31 December 2026 · IST (UTC+05:30)
+**Future Interns — Cyber Security Task 3 (2026)**  
+**Author:** Anshu Peter · **Evidence reviewed:** 31 December 2026 · IST (UTC+05:30)
 
-All three public JSONPlaceholder examples show **200 OK**. The most useful design question comes from the comments response. If a public preview needs only a display name and message, why return a contact field? The fictional example establishes no privacy breach. The report examines what would change for a private support product.
+## Executive summary
 
-[Read the four-page API security risk report (PDF)](report/API-Security-Risk-Analysis.pdf)
+This publication contains the report and redacted evidence for a focused review of three public JSONPlaceholder `GET` examples.
+
+- All three documented requests returned **200 OK**.
+- The comments response contained `postId`, `id`, `name`, `email` and `body` fields.
+- JSONPlaceholder uses fictional data; there is no evidence of a real-world privacy breach.
+- In a fictional private support product, a public preview should expose only the fields needed to render the comment.
+- A matching filter or single successful response is not sufficient evidence of tenant isolation, quota enforcement or authorization controls.
+
+[Download or read the four-page API security risk report (PDF)](report/API-Security-Risk-Analysis.pdf)
 
 ## Scope and tools
 
