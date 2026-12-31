@@ -3,7 +3,7 @@
 **Future Interns Cyber Security Task 3 (2026)**  
 Anshu Peter · Review date {{date and time zone}}
 
-**Draft.** No Postman outcomes or approved images are recorded. The five links below reserve the planned filenames.
+**Draft.** E02 and E03 are available. The report, E01 and E04 links reserve planned filenames.
 
 This case study examines how a public demonstration API presents posts and comments, and what safeguards a private SaaS support product would need for similar data.
 
@@ -13,7 +13,7 @@ This case study examines how a public demonstration API presents posts and comme
 
 - **API** — [JSONPlaceholder](https://jsonplaceholder.typicode.com/), a public service that provides fictional examples.
 - **Tools used** — Python 3.14.6 for offline collection checks. {{Confirm client, version and final report tools}}.
-- **Scope** — The three request definitions below were checked offline. Manual results and any deviations are pending.
+- **Scope** — All three request definitions were checked offline. The available captures support a partial review of T01 and T02.
 - **Limits** — The plan excludes production targets, credential testing, changes to records, identifier changes, automated probing and load tests.
 
 ## Method
@@ -30,13 +30,13 @@ The collection contains three fixed GET examples with No Auth, no body, no scrip
 
 | Request | Outcome | Planned views |
 | --- | --- | --- |
-| T01 · `GET /posts/1` | {{status and observation}} | [E01 · Post](screenshots/E01-post.png) and [E02 · Headers](screenshots/E02-headers.png) |
-| T02 · `GET /posts/1/comments` | {{status and observation}} | [E03 · Comment fields](screenshots/E03-comments.png) |
-| T03 · `GET /posts?userId=1` | {{status and observation}} | [E04 · Filter](screenshots/E04-filter.png) |
+| T01 · `GET /posts/1` | E02 shows 200 OK and JSON content. The planned authorization and body view is missing. | [E01 · Post (withheld)](screenshots/E01-post.png) and [E02 · Headers](screenshots/E02-headers.png) |
+| T02 · `GET /posts/1/comments` | E03 shows 200 OK and a comment with an email field. Its value is masked. | [E03 · Comment fields](screenshots/E03-comments.png) |
+| T03 · `GET /posts?userId=1` | Unverified. The displayed response could not be attributed to this request. | [E04 · Filter (withheld)](screenshots/E04-filter.png) |
 
 ## What the evidence shows
 
-{{Write one or two supported observations with E IDs. Explain one important limitation.}}
+E02 shows a cache lifetime of 43,200 seconds. Only part of the header list is visible. E03 shows the keys `postId`, `id`, `name`, `email` and `body` in one comment. The fictional email field alone does not establish a disclosure of private data.
 
 ## Implications for a private SaaS product
 

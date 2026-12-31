@@ -68,3 +68,19 @@ All C decisions remain pending in the private log. The six S examples follow gui
 - The sandbox blocked the initial localhost navigation. With local access, `node .local-checks/check.mjs` ran Playwright against Vite production preview on 127.0.0.1 in headless Chrome. Both successful runs checked the template, keyboard selection and return, focus outline, filter with no results, valid synthetic import, malformed JSON, oversized input, missing evidence reference, retention after errors, long text, reset and print while filtered. No external page requests were seen.
 - Checked widths of 320, 390, 768 and 1440 px for overflow. Viewed local screenshots at 390, 768 and 1440 px and the print media preview. The template printed all six controls without buttons and generated three A4 pages in memory. These tests used no Postman evidence. Screen reader behavior, actual 200% browser zoom and physical printing were not tested. Import checks cannot certify privacy or image existence.
 - Launch from the project root with `Set-Location dashboard` then `npm.cmd run preview -- --host 127.0.0.1` after a build, or `npm.cmd run dev -- --host 127.0.0.1` for development. Use only a sanitized copy of the example with mode set to review. Reset clears in-memory entries.
+
+### Offline submission review · 2026-12-31 IST
+
+PowerShell and Python checked guide 14, the draft README, log, relative paths and file inventory. The five planned links match the expected names. The README separates the fictional S02 rating from public behavior. No raw credentials or contact values were apparent in the README. Six placeholders remain for date and zone, tools, three results and supported observations with a limitation.
+
+`python tools/check_submission.py` exited 1 again. The report PDF and all four PNGs are absent. No status, claim, image legibility, redaction or final PDF page could be verified. T01 lacks E01/E02 for C01 and C03 and E02 for C05. T02 lacks E03 for C02. T03 lacks E04 for C04 and C06. No contradictory recorded outcomes were available.
+
+Read-only Git status, log, tracked-file and tree checks found that the local origin/main reference includes working/ and draft files. Remote visibility was not checked. Keep originals outside the repository and verify privacy before recording notes or syncing. Only approved submission contents belong in the public handoff. Next, check the workspace settings with Anshu and follow guide 05. No demo requests, commits or pushes by Codex.
+
+### 2026-12-31 IST · Screenshot review and local redaction
+
+Inspected the four supplied PNGs and the earlier T01 body attachment locally. PowerShell and System.Drawing compared the E03 body region (68,452) to E04 (63,449), width 1152 and height 166. All 191,232 pixels matched. E03 displays 226 ms and 1.57 KB while E04 displays 257 ms and 1.9 KB. The images establish identical visible content but cannot identify the source request. Withhold E04 for C04/C06. No requests sent.
+
+Created opaque flattened masks for the visible email values in E03 and E04 and the trace identifier in the private E01 copy. Reopened all three, visually inspected them and verified every masked pixel was black and all other pixels unchanged. Checked hashes before and after archiving the four originals outside Git. Git ignores working/private/ and root capture filenames. Only the partial headers in E02 and redacted comment in E03 were copied into submission/screenshots/. The E01 file shows a different path and view. The separate T01 body attachment lacks the authorization view.
+
+Updated the evidence log, draft README and checklist. The earlier working report drafts predate this review. The offline checker still flags E01, E04, the PDF and unfinished README fields. Next, reconcile only with existing session records if available. Leave unsupported claims open and avoid retries.

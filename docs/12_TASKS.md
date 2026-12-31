@@ -11,7 +11,8 @@
 ## B. Record evidence
 
 - [ ] T01 attempted and outcome recorded. E01 and E02 checked against one response.
-- [ ] T02 attempted and outcome recorded. E03 reviewed for contact values.
+- [x] T02 attempted and outcome recorded. E03 reviewed for contact values.
+- [x] Review E02 and E03 copies and withhold E01 and E04 pending reconciliation.
 - [ ] T03 attempted and outcome recorded. E04 shows the unchanged query.
 - [ ] Local times, offsets, statuses, keys, header visibility and limitations recorded.
 - [ ] Approved copies opened and checked after redaction. Originals remain private.
@@ -33,7 +34,8 @@
 ## D. Publish and verify
 
 - [ ] Inspect the exact submission files and review all private details.
-- [ ] Run the optional local check or review filenames, formats and links manually.
+- [x] Run the optional local check on the draft. It reported five missing files and unresolved README fields.
+- [ ] Repeat the check once the evidence and PDF exist and resolve all issues.
 - [ ] Upload the contents of `submission/` after approval.
 - [ ] Open the repository, report and all screenshots while signed out.
 - [ ] Submit the repository link through the designated internship channel.
