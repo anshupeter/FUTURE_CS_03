@@ -2,48 +2,50 @@
 
 **JSONPlaceholder · Anshu Peter · Future Interns Cyber Security Task 3 (2026)**
 
-**Draft for review.** Manual review date, time zone, Postman version and session settings are pending.
+**Evidence review · 31 December 2026 · IST (UTC+05:30)**
 
 ## 1. Executive summary
 
-JSONPlaceholder illustrates public access to fictional posts and comments. The local collection matches the three planned examples. No response is recorded, so this review cannot establish what the client sent or the service returned.
+All three public examples show 200 OK. The comment in E03 includes an email field. JSONPlaceholder provides fictional examples, so the field alone gives no evidence of a privacy breach. In a private support product, the same design could expose real contact details.
 
-For a private support product, first classify private routes and require a verified identity. Otherwise ordinary visits could expose customer tickets. All ratings below apply only to the fictional product.
+First restrict ticket reads to authorized members of the customer organization. Then limit public previews to the fields readers need. The captures establish no confirmed vulnerability in the demo.
 
 ## 2. Scope and method
 
 Host — `https://jsonplaceholder.typicode.com`
 
-Python 3.14.6 parsed the collection offline. All three definitions specify GET, No Auth, no body and only an Accept header. There are no scripts, variables or saved responses. The definitions disable cookies and redirects. Actual client settings, sent headers and deviations remain unverified.
+The review compared four Postman images with three GET definitions checked offline using Python 3.14.6. The collection specifies No Auth and no body. The captures do not establish all sent headers, cookies or runtime settings. E04 came from Postman for VS Code 1.19.4.
 
-Scope excludes writes, account comparisons, alternate inputs, token tests, probing and load tests.
+The review covers public reads only. It excludes writes, account comparisons, malformed inputs, token tests and load tests. No requests were replayed to prepare this report.
 
 ## 3. Request evidence
 
-Each row is a plan. Times, offsets, HTTP status or client errors, sent credentials or cookie state, content type and returned keys remain unrecorded for all three.
+Local send times were unavailable. Times in milliseconds are displayed durations. E02 shows a server Date of 31 December 2026, 09:26:02 GMT.
 
-| Planned request | Local time | Missing evidence |
+| Request | Result | Visible evidence |
 | --- | --- | --- |
-| T01 · `GET /posts/1` | Pending | E01 authorization and post body. E02 headers from the same response. |
-| T02 · `GET /posts/1/comments` | Pending | E03 comment keys and confirmation that any email values were masked. |
-| T03 · `GET /posts?userId=1` | Pending | E04 unchanged Params, result shape and whether the visible sample matches. |
+| T01 · `GET /posts/1` | 200 OK · 283 ms · 1.12 KB | E01 shows userId, id, title and body. E02 matches the URL, status, duration and size. |
+| T02 · `GET /posts/1/comments` | 200 OK · 226 ms · 1.57 KB | E03 shows postId, id, name, email and body. The visible email value is masked. |
+| T03 · `GET /posts?userId=1` | 200 OK · 257 ms · 1.9 KB | E04 shows an enabled userId=1 filter. The first visible post has userId 1, id, title and body. |
 
-**Headers.** No captured headers were available for inspection. Record T01 content type, cache directives, browser sharing, quota or retry hints and any visibility limits. Distinguish an unchecked header from one absent in a checked view.
+**Header evidence.** E02 shows `application/json; charset=utf-8`, `Cache-Control: max-age=43200` and `Access-Control-Allow-Credentials: true`. The allowed origin is outside the visible evidence. E03 and E04 show JSON views without HTTP content types.
 
 ## 4. Control conclusions for the demo
 
-All six log decisions are pending. These notes use the supplied test plan and control guide. E IDs identify missing views.
+Each decision describes the scope of the evidence. Expected means consistent with the public guide. Observed records a visible fact. Unknown means the capture cannot settle the question. N/A indicates no relevant flow.
 
-| Control | Basis and missing view | Limit |
+| Control | State and evidence | Limit |
 | --- | --- | --- |
-| C01 Public access | Public use is intended. T01 lacks E01 and E02. | The actual request and outcome are unknown. Private routes are outside scope. |
-| C02 Response fields | The guide illustrates an email key. T02 lacks E03. | Returned fields are unverified. A fictional contact key alone shows no disclosure. |
-| C03 Token handling | No login flow is planned. T01 lacks E01 and E02. | Client settings cannot establish token integrity or expiry. |
-| C04 Object authorization | T03 specifies a public filter. E04 is missing. | A public identifier cannot establish ownership checks or access across tenants. |
-| C05 Rate limits | T01 lacks E02. Quota hints are unverified. | Even a view with no visible quota headers cannot establish enforcement. |
-| C06 Input validation | T03 uses one documented query. E04 is missing. | Its result is unknown. A valid example cannot assess rejection of invalid inputs. |
+| C01 Public access | Expected · T01, E01–E02. A successful post read fits the JSONPlaceholder guide. | E01 shows Params. E02 shows partial headers. Neither confirms the original No Auth setting. |
+| C02 Response fields | Observed · T02, E03. One comment includes an email key alongside name and body. | The value is masked. A public name-and-message preview would not need the contact field. |
+| C03 Token handling | N/A · T01, E01–E02. No login or token exchange forms part of this example. | Token lifetime, issuer checks and session handling cannot be assessed. |
+| C04 Object authorization | Unknown · T03, E04. The first visible post matches the public userId filter. | A public identifier does not establish ownership or access rights between organizations. |
+| C05 Rate limits | Unknown · T01, E02. No quota or retry guidance is visible in the displayed header subset. | More headers exist outside the view. One response cannot establish enforcement. |
+| C06 Input validation | Unknown · T03, E04. The image shows one documented query and a matching first result. | The rest of the list and handling of invalid names, types or ranges remain unverified. |
 
-**Confirmed demo findings.** No deviation is established. The sample has no recorded responses and supports no demo severity or assurance conclusion.
+**Evidence limits.** E03 shows inherited authorization with no active helper indicated. It does not establish which headers were sent. E04 uses the later view of the open panel. An earlier image displayed a comment under the filter URL and was excluded. The reason for the mismatch remains unknown.
+
+**Conclusion.** The sample supports no confirmed demo severity. It cannot establish the security of private routes or the entire service.
 
 ## 5. Conditional risks for a private SaaS product
 
@@ -73,8 +75,11 @@ Prioritize S01 and S04 together. A verified user also needs permission to read e
 
 ## 7. Evidence index and references
 
-No approved images are available. The four planned views in section 3 cannot support observations until checked. Add approved filenames, visible facts and redactions after review.
+The README links to these files in the screenshots folder.
 
-- Local basis — JSONPlaceholder.postman_collection.json, EVIDENCE_LOG.md and guides 06–08 (test plan, risk matrix and control review).
-- [JSONPlaceholder guide](https://jsonplaceholder.typicode.com/) for public examples as summarized in the supplied material.
-- [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) and [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) are further reading from the template.
+- `E01-post.png` — T01 post body with Params open. Authorization unverified.
+- `E02-headers.png` — T01 request and response headers, partial view.
+- `E03-comments.png` — T02 comment keys with the visible email value masked.
+- `E04-filter.png` — T03 enabled query and the first visible post.
+
+[JSONPlaceholder guide](https://jsonplaceholder.typicode.com/) · [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) · [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) · [Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)

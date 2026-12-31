@@ -10,32 +10,34 @@
 
 ## B. Record evidence
 
-- [ ] T01 attempted and outcome recorded. E01 and E02 checked against one response.
+- [x] T01 outcome recorded. E01 body and E02 headers agree on method, URL, status, elapsed time and size.
+- [ ] Verify No Auth alongside the T01 body from the original response.
 - [x] T02 attempted and outcome recorded. E03 reviewed for contact values.
-- [x] Review E02 and E03 copies and withhold E01 and E04 pending reconciliation.
-- [ ] T03 attempted and outcome recorded. E04 shows the unchanged query.
+- [x] Review E02 and E03 copies. Withhold the trailing-slash T01 capture and earlier conflicting T03 capture.
+- [x] T03 attempted and outcome recorded. The new E04 shows the unchanged query and first post.
 - [ ] Local times, offsets, statuses, keys, header visibility and limitations recorded.
-- [ ] Approved copies opened and checked after redaction. Originals remain private.
+- [x] Approved copies opened and checked after redaction. Originals remain private.
 
 ## C. Analyze and write
 
 - [x] Draft the six questions, evidence gaps and separate fictional scenarios in Markdown and editable Word. Check table content and score products.
 - [x] Update the draft README with verified file settings and the conditional preview scenario.
 
-- [ ] C01 and C03 distinguish intentionally public requests from token quality.
-- [ ] C02 links a visible field to a specific private-product need.
-- [ ] C04 addresses ownership without assuming a cross-account defect.
-- [ ] C05 records header evidence without claiming enforcement is absent.
-- [ ] C06 separates a valid filter from all other validation behavior.
-- [ ] Conditional scenarios have an explicit likelihood, impact, rating and action.
-- [ ] Every material observation names a source or an approved screenshot.
-- [ ] Final PDF and public README agree. All draft instructions are removed.
+- [x] C01 and C03 distinguish intentionally public requests from token quality.
+- [x] C02 links a visible field to a specific private-product need.
+- [x] C04 addresses ownership without assuming a cross-account defect.
+- [x] C05 records header evidence without claiming enforcement is absent.
+- [x] C06 separates a valid filter from all other validation behavior.
+- [x] Conditional scenarios have an explicit likelihood, impact, rating and action.
+- [x] Every material observation names a source or an approved screenshot.
+- [x] Final PDF and public README agree. All draft instructions are removed.
 
 ## D. Publish and verify
 
-- [ ] Inspect the exact submission files and review all private details.
+- [x] Inspect the exact submission files and review all private details.
 - [x] Run the optional local check on the draft. It reported five missing files and unresolved README fields.
-- [ ] Repeat the check once the evidence and PDF exist and resolve all issues.
+- [x] Repeat the offline check and resolve the reported file issues. The evidence limitations in section B remain open.
+- [x] Verify the local submission ZIP contains only the six reviewed files and all five relative links resolve inside the archive.
 - [ ] Upload the contents of `submission/` after approval.
 - [ ] Open the repository, report and all screenshots while signed out.
 - [ ] Submit the repository link through the designated internship channel.

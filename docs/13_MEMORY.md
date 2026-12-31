@@ -84,3 +84,31 @@ Inspected the four supplied PNGs and the earlier T01 body attachment locally. Po
 Created opaque flattened masks for the visible email values in E03 and E04 and the trace identifier in the private E01 copy. Reopened all three, visually inspected them and verified every masked pixel was black and all other pixels unchanged. Checked hashes before and after archiving the four originals outside Git. Git ignores working/private/ and root capture filenames. Only the partial headers in E02 and redacted comment in E03 were copied into submission/screenshots/. The E01 file shows a different path and view. The separate T01 body attachment lacks the authorization view.
 
 Updated the evidence log, draft README and checklist. The earlier working report drafts predate this review. The offline checker still flags E01, E04, the PDF and unfinished README fields. Next, reconcile only with existing session records if available. Leave unsupported claims open and avoid retries.
+
+### 2026-12-31 IST · Existing Postman session
+
+VS Code extension inventory identified postman.postman-for-vscode 1.19.4. Windows UI Automation located the Postman workbench after the editor accessibility tree loaded. A first lookup found no active document. On retry, PrintWindow captured the open T03 panel. Only the panel was saved. Reopened both local copies, verified matching hashes and checked for visible identifiers. E04 shows the enabled userId=1 query, 200 OK and the first post with userId 1. The conflicting earlier capture remains private. E04 does not settle C04 ownership or C06 invalid input handling.
+
+The Postman Console yielded no matching response. After retrying the sidebar lookup, History showed the exact T01 entry plus a separate trailing-slash variant, two comments entries and the filter entry. Selecting the exact T01 history item displayed Send Request with no retained body. Its history item had no child response. No request was sent and no authorization setting changed. The prior body-only attachment cannot establish No Auth. Leave E01 open unless another original view is available.
+
+Updated the checklist, log and submission README. The local Python checker now flags only E01, the PDF and README placeholders. The earlier report drafts still require reconciliation before export.
+
+### 2026-12-31 IST · E01 partial recovery
+
+The local file inventory and Windows accessibility check of two open VS Code request tabs found no additional T01 response. The exact route showed Send Request. No replay occurred. Used the earlier operator-supplied GET /posts/1 body attachment as partial E01. Checked PNG chunks, copied the image unchanged, verified its hash and reopened the submission copy. Its method, URL, 200 OK status, 283 ms and 1.12 KB match E02. The separate trailing-slash view remains excluded.
+
+The evidence log, checklist and README record the remaining limitation. E01 shows Params. Only an existing original showing No Auth alongside that body can close the authorization check. The offline checker accepts all four image files and flags the missing PDF and README placeholders. It cannot verify the missing authorization evidence.
+
+### 31 December 2026 · IST · Report and offline handoff
+
+Reconciled the four reviewed PNGs with the private evidence log, control states and six hypothetical scenarios. Updated the Markdown source and README. The review date refers to the evidence review. Only E02 shows a server Date. The operator's local send times, exact T01 authorization state and complete runtime settings remain unverified. The report discloses those limits and assigns no demo severity.
+
+Python ZIP and XML tools updated the working Word file and checked its text and tables against the Markdown. No Word pagination review was performed. Playwright rendered the local report through headless Chrome with page requests blocked. Windows.Data.Pdf independently reopened the PDF. Visually inspected all four rendered pages, including header values, query, control and scenario tables, actions and image index. Checked the export against the inspected copy.
+
+PowerShell, Python, Pillow and pdftotext checked the six-file inventory, all five local links, image metadata and E03 mask, PDF text, reference destinations and scenario scores. Text extraction omitted some spaces around multiplication signs. Comparing normalized equations by scenario confirmed all six. The local submission checker passed. External references were not opened. No credentials, private workspace links or raw email values were visible in the submission.
+
+Next, keep sharing limited to the six reviewed files. The outer project includes tracked working material. No Git publication, portal submission or external sharing was performed.
+
+### Local handoff archive · 31 December 2026
+
+The offline submission check passed again. Python zipfile packaged the six reviewed files in `working/private/FUTURE_CS_03-submission.zip` with README.md at the root. Reopened the archive and verified its integrity, exact file contents and five relative links. Git confirmed the archive is ignored. The existing origin/main reference includes working files. Keep the archive separate from that history and confirm the intended destination before publication.
