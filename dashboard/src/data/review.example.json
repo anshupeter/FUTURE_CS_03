@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "mode": "template",
+  "api": "JSONPlaceholder",
+  "evidence": [],
+  "controls": [
+    {
+      "id": "C01",
+      "label": "Public access",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    },
+    {
+      "id": "C02",
+      "label": "Response fields",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    },
+    {
+      "id": "C03",
+      "label": "Token handling",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    },
+    {
+      "id": "C04",
+      "label": "Object authorization",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    },
+    {
+      "id": "C05",
+      "label": "Rate limits",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    },
+    {
+      "id": "C06",
+      "label": "Input validation",
+      "state": "pending",
+      "evidenceIds": [],
+      "observation": "",
+      "limitation": "",
+      "scenario": "",
+      "likelihood": null,
+      "impact": null,
+      "action": ""
+    }
+  ]
+}

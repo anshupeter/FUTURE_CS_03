@@ -1,0 +1,25 @@
+{
+  "name": "api-review-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "test": "node --test tests/model.test.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.76.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}
