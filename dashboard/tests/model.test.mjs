@@ -15,7 +15,9 @@ function sample() {
 test('empty template, valid review and all nine matrix cells', () => {
   assert.equal(validate(template).evidence.length, 0)
   assert.equal(rating(template.controls[0]), 'Unrated')
-  assert.equal(validate(sample()).controls.filter(c => c.state !== 'pending').length, 2)
+  const r = sample()
+  r.controls[0].observation = 'Synthetic GET /posts/1'
+  assert.equal(validate(r).controls.filter(c => c.state !== 'pending').length, 2)
   assert.deepEqual([1,2,3].flatMap(likelihood => [1,2,3].map(impact => rating({ likelihood, impact }))),
     ['Low','Low','Medium','Low','Medium','High','Medium','High','High'])
 })
@@ -36,6 +38,7 @@ test('invalid references, fields, states, text and ratings', () => {
     { label: 'Other' }, { extra: true }, { state: 'constructor' }, { observation: ' ' },
     { evidenceIds: [] }, { evidenceIds: ['E01','E01'] }, { action: 123 },
     { observation: 'a'.repeat(501) }, { scenario: '<b>markup</b>' }, { limitation: 'https://invalid.example' },
+    { action: 'private/notes.txt' }, { observation: 'sessionid=example' }, { limitation: 'fake@example.invalid' },
     { likelihood: 1 }, { likelihood: 1, impact: 2 }, { likelihood: 1.5, impact: 2, scenario: 'x', action: 'y' },
   ]) {
     const r = sample()

@@ -40,8 +40,10 @@ function ids(value: unknown, allowed: string[], where: string): asserts value is
     value.every(id => allowed.includes(id)), where + ' has a duplicate, missing or unrelated evidence ID.')
 }
 
-// Refuse recognizable markup, locations, structured payloads and credential assignments.
-const unsafe = /[<>\\\p{Cc}\u202a-\u202e\u2066-\u2069]|(?:https?|file|data|javascript):|www\.|(?:^|\s)(?:\.\.?\/|\/[^\s/]+\/)|\b(?:bearer\s+|(?:authorization|(?:set-)?cookie|token|api[-_ ]?key|password)\s*[:=])|["'][^"']+["']\s*:|[^\s=;]+=[^\s;]+;\s*\w+=/iu
+// Check common pasted data. Only the operator can verify a summary is safe.
+const markup = /[<>\\\p{Cc}\u202a-\u202e\u2066-\u2069]|\b(?:https?|file|data|javascript):|www\.|["'][^"']+["']\s*:/iu
+const privateValue = /\b(?:bearer\s+|(?:authorization|(?:set-)?cookie|token|api[-_ ]?key|password|session(?:id)?)\s*[:=])|[^\s=;]+=[^\s;]+;\s*\w+=|\S+@\S+\.\S+|\beyJ[\w-]+\.[\w-]+\.[\w-]+/i
+const filePath = /(?:^|\s)(?:\.\.?\/|\/(?!posts(?:\/1(?:\/comments)?|\?userId=1)(?:\s|[.,]|$))\S+|[\w.-]+\/\S+\.\w+)/
 
 export function validate(input: unknown): Review {
   fields(input, example)
@@ -61,7 +63,8 @@ export function validate(input: unknown): Review {
     check(typeof row.state === 'string' && Object.hasOwn(states, row.state), id + ' has an invalid review state.')
     for (const key of ['observation', 'limitation', 'scenario', 'action'] as const) {
       const text = row[key]
-      check(typeof text === 'string' && text.length <= 500 && !unsafe.test(text),
+      check(typeof text === 'string' && text.length <= 500 &&
+        !markup.test(text) && !privateValue.test(text) && !filePath.test(text),
         id + ' needs a plain, sanitized ' + key + ' of at most 500 characters.')
     }
     const c = row as Control

@@ -40,6 +40,6 @@
 
 ## E. Optional showcase
 
-- [ ] Complete the review board or build and test the local dashboard.
-- [ ] Record actual plugin use and any design limitations.
+- [x] Complete the review board or build and test the local dashboard.
+- [x] Record actual plugin use and any design limitations.
 - [ ] Choose an accurate caption and tag Future Interns if sharing.
