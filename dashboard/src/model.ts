@@ -41,7 +41,7 @@ function ids(value: unknown, allowed: string[], where: string): asserts value is
 }
 
 // Refuse recognizable markup, locations, structured payloads and credential assignments.
-const unsafe = /[<>\\\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]|(?:https?|file|data|javascript):|www\.|(?:^|\s)(?:\.\.?\/|\/[^\s/]+\/)|\b(?:bearer\s+|(?:authorization|(?:set-)?cookie|token|api[-_ ]?key|password)\s*[:=])|["'][^"']+["']\s*:|[^\s=;]+=[^\s;]+;\s*\w+=/i
+const unsafe = /[<>\\\p{Cc}\u202a-\u202e\u2066-\u2069]|(?:https?|file|data|javascript):|www\.|(?:^|\s)(?:\.\.?\/|\/[^\s/]+\/)|\b(?:bearer\s+|(?:authorization|(?:set-)?cookie|token|api[-_ ]?key|password)\s*[:=])|["'][^"']+["']\s*:|[^\s=;]+=[^\s;]+;\s*\w+=/iu
 
 export function validate(input: unknown): Review {
   fields(input, example)
