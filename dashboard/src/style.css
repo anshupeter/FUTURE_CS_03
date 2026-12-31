@@ -1,0 +1,153 @@
+:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #152c36;
+  background: #f7f8f5;
+  --teal: #00675b;
+  --line: #d7e1df;
+  --muted: #445d68;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, ul, p { margin: 0 }
+main { max-width: 1244px; margin: auto; padding: 40px 32px; overflow-wrap: anywhere }
+h1 { font-size: 31px; line-height: 1.15; letter-spacing: -.035em }
+h2 { font-size: 21px; letter-spacing: -.02em }
+h3 { font-size: 16px }
+p { color: var(--muted) }
+code { font: 600 14px/1.55 Consolas, monospace; color: var(--teal) }
+svg { flex: none }
+a { color: var(--teal) }
+button, select {
+  background: white;
+  color: inherit;
+  border: 1px solid #b4c5c4;
+  border-radius: 7px;
+  cursor: pointer;
+  font: 600 14px/1.4 inherit;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 42px;
+  padding: 0 14px;
+}
+button:hover, select:hover { background: #eef6f3 }
+:focus-visible { outline: 3px solid #00675b; outline-offset: 3px }
+.top, .brand, .tools, .case, button, .progress, .progress div, .line, .listHead, h3, li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.top, .line, .listHead { justify-content: space-between; flex-wrap: wrap; gap: 14px }
+.brand { gap: 16px }
+.mark { display: grid; place-items: center; height: 58px; width: 58px; background: var(--teal); color: white; border-radius: 12px }
+.mark svg { width: 34px; height: 34px; stroke-width: 1.5 }
+.case { margin-top: 5px; color: var(--muted); font-size: 15px }
+.mode, .status, .scenario strong {
+  color: var(--muted);
+  background: #eff2f3;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+.mode { color: var(--teal); background: #dcefe9; padding: 1px 9px }
+.tools { flex-wrap: wrap }
+.primary { background: var(--teal); border-color: var(--teal); color: white }
+.primary:hover { background: #004e45 }
+.progress { border-block: 1px solid var(--line); margin: 26px 0 12px; padding: 17px 0; color: var(--muted); gap: 26px }
+.progress svg, .scenario svg { color: var(--teal) }
+.progress b, .scenario b { color: #152c36 }
+.progress div + div { border-left: 1px solid #c6d3d0; padding-left: 26px }
+.meter { display: flex; gap: 4px; margin-left: 10px }
+.meter i { width: 21px; height: 7px; border-radius: 2px; background: #d4dfdd }
+.meter .filled { background: var(--teal) }
+.hint, .error, .back, li, .request { font-size: 14px }
+.error { color: #805000; background: #fff2cf; margin-top: 14px; padding: 12px }
+.workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; margin-top: 25px; align-items: start }
+.paper { background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 3px 8px #152c3605 }
+.listHead, .empty { padding: 18px 22px }
+select { padding: 0 10px }
+.empty button { margin-top: 12px }
+.row {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 18px;
+  gap: 12px;
+  font-size: 16px;
+}
+.row:last-child { border-radius: 0 0 12px 12px }
+.row strong { flex: 1; font-weight: 600 }
+.row svg, .row code { color: var(--muted) }
+.row[aria-current=true] { color: var(--teal); background: #e4f3ef; box-shadow: inset 4px 0 var(--teal) }
+.row[aria-current=true] code, .row[aria-current=true] svg { color: inherit }
+.row:focus-visible { outline-offset: -4px }
+.status { display: inline-flex; align-items: center; gap: 6px }
+.status::before { content: ""; width: 7px; height: 7px; border: 1.5px solid currentColor; border-radius: 50% }
+.unknown, .scenario .Medium { color: #805000; background: #fff3d6 }
+.expected, .observed, .scenario .Low { color: #00564b; background: #d6f1e7 }
+.observed::before { background: currentColor }
+.body { padding: 25px 28px }
+.line h2 code { display: inline-block; background: #e4f3ef; vertical-align: 2px; padding: 3px 8px; margin-right: 5px; border-radius: 5px }
+.question { margin: 16px 0 5px; font-weight: 600; font-size: 18px; color: #152c36 }
+.request code { margin-left: 5px }
+.facts { display: grid; grid-template-columns: 116px 1fr; gap: 22px 10px; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 22px }
+.facts h3 { align-self: start }
+ul { list-style: none; padding: 0 }
+li { color: var(--muted); padding: 3px 0 }
+li b { margin-left: auto; white-space: nowrap; font-weight: 500 }
+li + li { margin-top: 9px }
+.scenario { padding: 19px 28px 22px; background: #f0f6f5; border-radius: 0 0 12px 12px; border-top: 1px solid var(--line) }
+.scenario p { margin-top: 8px }
+.scenario b { margin-right: 6px }
+.scenario strong { background: white; border: 1px solid var(--line) }
+.scenario .High { color: #912f2d; background: #fceae7 }
+.back { display: inline-block; margin-top: 14px; font-weight: 600 }
+.print { display: none }
+@media screen and (max-width: 1050px) {
+  main { padding: 28px 20px }
+  .row { gap: 8px; padding: 18px 10px }
+  .row svg { display: none }
+  .facts { grid-template-columns: 1fr; gap: 5px }
+  .facts h3:not(:first-child) { margin-top: 12px }
+}
+@media screen and (max-width: 850px) {
+  .workspace { grid-template-columns: 1fr }
+  .progress { flex-wrap: wrap; gap: 12px }
+  .progress div + div { padding: 0; border: none }
+  .row { padding: 16px 18px; gap: 12px }
+  .row svg { display: block }
+  .top { align-items: flex-start; flex-direction: column }
+}
+@media screen and (max-width: 540px) {
+  main { padding: 22px 14px }
+  h1 { font-size: 28px }
+  .brand { gap: 10px }
+  .mark { width: 42px; height: 46px }
+  .mark svg { width: 27px }
+  .tools { gap: 6px }
+  button { padding: 0 9px; gap: 5px }
+  .row, .body, .scenario, .listHead { padding: 16px 14px; gap: 9px }
+  .row svg { display: none }
+  .progress { flex-direction: column; align-items: start; margin-top: 18px }
+  .progress div, li { flex-wrap: wrap }
+  .meter { margin-left: 0 }
+  .meter i { width: 11px }
+  .line { gap: 8px }
+  li span { flex: 1 }
+}
+@media print {
+  @page { margin: 12mm }
+  :root { background: white; font-size: 10pt }
+  main { padding: 0 }
+  .workspace, .tools, .hint, .error, .mark, .meter { display: none }
+  .print { display: block }
+  .paper { break-inside: avoid; margin: 0 0 14px; box-shadow: none }
+  .progress { margin: 12px 0; padding: 8px 0; flex-wrap: wrap }
+  .body, .scenario { padding: 10px 14px }
+  .question, .scenario p, li + li { margin: 4px 0 0 }
+  .facts { margin-top: 7px; padding-top: 7px; gap: 4px }
+  h2, .question { font-size: 12pt }
+  h3, li, code, .status, .scenario strong, .request { font-size: 10pt }
+}
